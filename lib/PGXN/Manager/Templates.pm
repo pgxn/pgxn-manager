@@ -393,7 +393,7 @@ template contact => sub {
                     outs '. ';
                     outs T 'Download PGXN Manager releases from';
                     a {
-                        href is 'https://github.com/pgxn/pgxn-manager/downloads';
+                        href is 'https://github.com/pgxn/pgxn-manager/releases';
                         T 'GitHub Downloads';
                     };
                     outs '.';
