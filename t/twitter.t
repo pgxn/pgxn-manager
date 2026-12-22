@@ -142,7 +142,7 @@ $logger->{verbose} = 2;
 is $twitter->handle(nonesuch => $meta), undef,
     'Should send no message for unknown event';
 is output(),
-    "$logtime - DEBUG: Twitter skiping nonesuch notification\n",
+    "$logtime - DEBUG: Twitter skipping nonesuch notification\n",
     'Should have unknown event log message';
 
 # Send release event.

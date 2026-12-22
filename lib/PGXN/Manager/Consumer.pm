@@ -31,7 +31,7 @@ has logger   => (
 );
 
 has conn     => (is => 'ro', isa => 'DBIx::Connector', lazy => 1, default => sub {
-    # Use our own connetion instead of $pgxn->conn in order to add the callback.
+    # Use our own connection instead of $pgxn->conn in order to add the callback.
     my $self = shift;
     my $cb = $self->verbose ? sub {
         $_[0]->do("LISTEN pgxn_$_") for CHANNELS;

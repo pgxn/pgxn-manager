@@ -52,7 +52,7 @@ my %EMOJI = (
 sub handle {
     my ($self, $type, $meta) = @_;
     if ($type ne 'release') {
-        $self->logger->log(DEBUG => "Mastodon skiping $type notification");
+        $self->logger->log(DEBUG => "Mastodon skipping $type notification");
         return;
     };
 
@@ -96,8 +96,11 @@ sub toot {
 }
 
 sub scheduled_at {
-    my $delay = shift->delay or return;
-    return scheduled_at => POSIX::strftime '%Y-%m-%dT%H:%M:%SZ', gmtime time + $delay;
+    my $self = shift;
+    my $delay = $self->delay or return;
+    my $at = POSIX::strftime '%Y-%m-%dT%H:%M:%SZ', gmtime time + $delay;
+    $self->logger->log(DEBUG => "   Scheduled for: $at (delay: $delay)");
+    return scheduled_at => $at;
 }
 
 1;

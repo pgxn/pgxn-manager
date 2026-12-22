@@ -47,7 +47,7 @@ around BUILDARGS => sub {
 sub handle {
     my ($self, $type, $meta) = @_;
     if ($type ne 'release') {
-        $self->logger->log(DEBUG => "Twitter skiping $type notification");
+        $self->logger->log(DEBUG => "Twitter skipping $type notification");
         return;
     };
 
