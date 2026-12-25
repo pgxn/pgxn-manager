@@ -2,6 +2,8 @@ Revision history for Perl extension PGXN::Manager
 
 0.33.3  Unreleased
       - Added debug logging for Mastodon post scheduling.
+      - Fixed the release date on the "Your Distributions" page, which showed
+        the wrong year for some releases made around the new year.
 
 0.33.2  2026-08-30T19:38:44Z
       - Added Postgres 19 testing, fixed test failures with newer Perl modules

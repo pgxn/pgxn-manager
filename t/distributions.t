@@ -5,7 +5,7 @@ use strict;
 use warnings;
 use utf8;
 
-use Test::More tests => 304;
+use Test::More tests => 308;
 #use Test::More 'no_plan';
 use Plack::Test;
 use HTTP::Request::Common;
@@ -475,4 +475,32 @@ test_psgi +PGXN::Manager::Router->app => sub {
             });
         });
     });
+};
+
+##################################################################################
+# Release dates near the new year should show the calendar year.
+PGXN::Manager->conn->run(sub {
+    my $dbh = shift;
+    # The app user cannot update distributions, so shadow it with a temp table.
+    $dbh->do('CREATE TEMPORARY TABLE distributions AS SELECT * FROM public.distributions');
+    $dbh->do(
+        'UPDATE distributions SET created_at = ? WHERE name = ? AND version = ?',
+        undef, @{ $_ },
+    ) for (
+        ['2025-12-29T12:00:00Z', 'pair',   '1.3.0'],
+        ['2027-01-01T12:00:00Z', 'widget', '0.2.5'],
+        ['2027-01-03T12:00:00Z', 'widget', '0.2.6'],
+    );
+});
+
+test_psgi +PGXN::Manager::Router->app => sub {
+    my $cb  = shift;
+    my $req = GET $uri, Authorization => 'Basic ' . encode_base64("$user:test-passW0rd");
+
+    ok my $res = $cb->($req), "Get $uri with auth token";
+    my $tx = Test::XPath->new( xml => $res->content, is_html => 1 );
+    my $rows = '/html/body/div[@id="content"]/table[@id="distlist"]/tbody/tr';
+    $tx->is("$rows\[1]/td[2]", '2025-12-29', 'Should have 2025 date for pair');
+    $tx->is("$rows\[2]/td[2]", '2027-01-01', 'Should have 2027 date for widget 0.2.5');
+    $tx->is("$rows\[3]/td[2]", '2027-01-03', 'Should have 2027 date for widget 0.2.6');
 };

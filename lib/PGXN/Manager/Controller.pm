@@ -598,7 +598,7 @@ sub distributions {
     my $sth = PGXN::Manager->conn->run(sub {
         shift->prepare(q{
             SELECT name, version, relstatus,
-                   to_char(created_at, 'IYYY-MM-DD') AS date
+                   to_char(created_at, 'YYYY-MM-DD') AS date
               FROM distributions
              WHERE creator = ?
              ORDER BY name, version ASC
