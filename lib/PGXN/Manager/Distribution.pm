@@ -25,10 +25,10 @@ my $TMPDIR = PGXN::Manager->new->config->{tmpdir}
           || File::Spec->catdir(File::Spec->tmpdir, 'pgxn');
 my $EXT_RE = do {
     my ($ext) = lc(PGXN::Manager->new->config->{uri_templates}{download})
-        =~ /[.]([^.]+)$/;
-    $ext eq 'zip' ? qr/[.]zip$/ : qr/[.](?:$ext|zip)$/;
+        =~ /[.]([^.]+)\z/;
+    $ext eq 'zip' ? qr/[.]zip\z/i : qr/[.](?:$ext|zip)\z/i;
 };
-my $META_RE = qr/\bMETA[.]json$/;
+my $META_RE = qr/\bMETA[.]json\z/;
 
 make_path $TMPDIR if !-d $TMPDIR;
 Archive::Zip::setErrorHandler(\&_zip_error_handler);
@@ -97,10 +97,12 @@ sub extract {
     make_path $workdir;
 
     # If upload extension matches dist template suffix, it's a Zip file.
-    my ($ext) = lc($self->basename) =~ /([.][^.]+)$/;
+    my $type = $self->basename =~ $EXT_RE
+        ? 'zip'
+        : Archive::Extract::type_for($self->basename);
     return try {
-        if ($ext =~ $EXT_RE) {
-            # It's a zip acrhive.
+        if ($type eq 'zip') {
+            # It's a zip archive.
             my $zip = Archive::Zip->new;
             $zip->read($self->archive);
             $self->zip($zip);
@@ -114,7 +116,7 @@ sub extract {
                 local $SIG{__WARN__} = \&_ae_error_handler;
                 my $ae = Archive::Extract->new(
                     archive => $self->archive,
-                    type    => Archive::Extract::type_for($self->basename),
+                    type    => $type,
                 );
                 $ae->extract(to => $extract_dir);
                 $ae;

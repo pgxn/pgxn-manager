@@ -2,6 +2,10 @@ Revision history for Perl extension PGXN::Manager
 
 0.33.3  Unreleased
       - Added debug logging for Mastodon post scheduling.
+      - Improved zip file format detection. Thanks to Rafael Scheel for the
+        suggestion.
+      - Require Archive::Tar 3.08 for security fixes. Thanks to Rafael Scheel
+        for the report.
 
 0.33.2  2026-08-30T19:38:44Z
       - Added Postgres 19 testing, fixed test failures with newer Perl modules
