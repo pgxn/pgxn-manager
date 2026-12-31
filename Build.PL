@@ -54,7 +54,7 @@ $class->new(
     db_super_user      => 'postgres',
     configure_requires => { 'Module::Build::DB' => '0.10', },
     build_requires     => {
-        'Archive::Tar'                      => '1.68',
+        'Archive::Tar'                      => '3.08',
         'File::Copy'                        => '2.14',
         'HTTP::Request::Common'             => '5.824',
         'MIME::Base64'                      => '3.08',
@@ -75,7 +75,7 @@ $class->new(
     requires => {
         'aliased'                           => '0.30',
         'Archive::Extract'                  => '0.88',
-        'Archive::Tar'                      => '2.32',
+        'Archive::Tar'                      => '3.08',
         'Compress::Zlib'                    => '2.084',
         'IO::Uncompress::Bunzip2'           => '2.084',
         'IO::Uncompress::UnXz'              => '2.084',
